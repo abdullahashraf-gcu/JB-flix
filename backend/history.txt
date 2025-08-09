@@ -1,0 +1,173 @@
+node server basic
+
+
+
+const http = require('http')
+const url = require('url')
+
+const server = http.createServer((req,res)=>{
+    // the path is only the part after the /
+ 
+    const {query,pathname:path} = url.parse(req.url,true);
+    console.log(query)
+   if (path==="/" || path==="/home"){
+       res.end("<h2>You are at home page </h2>");
+   }
+   else if ( path==="/products"){
+       res.end("<h2>You are at products </h2>");
+   }
+   else if (path==="/about"){
+        res.statusCode(200).end("<h2>You are at about </h2>");
+   }else{
+       res.end("Page does not exist 404")
+   }
+})
+
+server.listen(3000,'127.0.0.1',()=>{
+    console.log("server has started")
+});
+
+
+
+[
+  {
+    "name": "Inception",
+    "description": "A thief who steals corporate secrets through dream-sharing is given the task to plant an idea into a CEO's mind.",
+    "duration": 148,
+    "ratings": 8.8,
+    "totalRatings": 2300000,
+    "releaseYear": 2010,
+    "releaseDate": "2010-07-16T00:00:00Z",
+    "genres": ["Action", "Sci-Fi", "Thriller"],
+    "directors": ["Christopher Nolan"],
+    "actors": ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page"],
+    "coverImage": "https://image.tmdb.org/t/p/original/qmDpIHrmpJINaRKAfWQfftjCdyi.jpg",
+    "price": 5.99
+  },
+  {
+    "name": "The Godfather",
+    "description": "An organized crime dynasty's aging patriarch transfers control to his reluctant son.",
+    "duration": 175,
+    "ratings": 9.2,
+    "totalRatings": 1900000,
+    "releaseYear": 1972,
+    "releaseDate": "1972-03-24T00:00:00Z",
+    "genres": ["Crime", "Drama"],
+    "directors": ["Francis Ford Coppola"],
+    "actors": ["Marlon Brando", "Al Pacino", "James Caan"],
+    "coverImage": "https://image.tmdb.org/t/p/original/iVZ3JAcAjmguGPnRNfWFOtLHOuY.jpg",
+    "price": 4.99
+  },
+  {
+    "name": "The Dark Knight",
+    "description": "Batman must accept one of the greatest psychological and physical tests when facing the Joker.",
+    "duration": 152,
+    "ratings": 9.0,
+    "totalRatings": 2500000,
+    "releaseYear": 2008,
+    "releaseDate": "2008-07-18T00:00:00Z",
+    "genres": ["Action", "Crime", "Drama"],
+    "directors": ["Christopher Nolan"],
+    "actors": ["Christian Bale", "Heath Ledger", "Aaron Eckhart"],
+    "coverImage": "https://image.tmdb.org/t/p/original/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "price": 5.49
+  },
+  {
+    "name": "Pulp Fiction",
+    "description": "The lives of two mob hitmen, a boxer, and others intertwine in four tales of violence and redemption.",
+    "duration": 154,
+    "ratings": 8.9,
+    "totalRatings": 1800000,
+    "releaseYear": 1994,
+    "releaseDate": "1994-10-14T00:00:00Z",
+    "genres": ["Crime", "Drama"],
+    "directors": ["Quentin Tarantino"],
+    "actors": ["John Travolta", "Samuel L. Jackson", "Uma Thurman"],
+    "coverImage": "https://image.tmdb.org/t/p/original/dM2w364MScsjFf8pfMbaWUcWrR.jpg",
+    "price": 4.75
+  },
+  {
+    "name": "Fight Club",
+    "description": "An insomniac and a soap maker form an underground fight club that spirals out of control.",
+    "duration": 139,
+    "ratings": 8.8,
+    "totalRatings": 1900000,
+    "releaseYear": 1999,
+    "releaseDate": "1999-10-15T00:00:00Z",
+    "genres": ["Drama"],
+    "directors": ["David Fincher"],
+    "actors": ["Brad Pitt", "Edward Norton", "Helena Bonham Carter"],
+    "coverImage": "https://image.tmdb.org/t/p/original/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg",
+    "price": 5.25
+  },
+  {
+    "name": "Forrest Gump",
+    "description": "The presidencies of Kennedy and Johnson, the Vietnam War, and other events unfold through Forrest’s life.",
+    "duration": 142,
+    "ratings": 8.8,
+    "totalRatings": 1800000,
+    "releaseYear": 1994,
+    "releaseDate": "1994-07-06T00:00:00Z",
+    "genres": ["Drama", "Romance"],
+    "directors": ["Robert Zemeckis"],
+    "actors": ["Tom Hanks", "Robin Wright", "Gary Sinise"],
+    "coverImage": "https://image.tmdb.org/t/p/original/saHP97rTPS5eLmrLQEcANmKrsFl.jpg",
+    "price": 4.25
+  },
+  {
+    "name": "Interstellar",
+    "description": "A team of explorers travel through a wormhole to find a new home for humanity.",
+    "duration": 169,
+    "ratings": 8.6,
+    "totalRatings": 1700000,
+    "releaseYear": 2014,
+    "releaseDate": "2014-11-07T00:00:00Z",
+    "genres": ["Adventure", "Drama", "Sci-Fi"],
+    "directors": ["Christopher Nolan"],
+    "actors": ["Matthew McConaughey", "Anne Hathaway", "Jessica Chastain"],
+    "coverImage": "https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+    "price": 5.99
+  },
+  {
+    "name": "The Shawshank Redemption",
+    "description": "Two imprisoned men bond over years and find eventual redemption through hope and friendship.",
+    "duration": 142,
+    "ratings": 9.3,
+    "totalRatings": 2500000,
+    "releaseYear": 1994,
+    "releaseDate": "1994-09-22T00:00:00Z",
+    "genres": ["Drama"],
+    "directors": ["Frank Darabont"],
+    "actors": ["Tim Robbins", "Morgan Freeman", "Bob Gunton"],
+    "coverImage": "https://image.tmdb.org/t/p/original/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+    "price": 5.49
+  },
+  {
+    "name": "The Matrix",
+    "description": "A computer hacker learns the true nature of his reality and his role in the war against its controllers.",
+    "duration": 136,
+    "ratings": 8.7,
+    "totalRatings": 1800000,
+    "releaseYear": 1999,
+    "releaseDate": "1999-03-31T00:00:00Z",
+    "genres": ["Action", "Sci-Fi"],
+    "directors": ["Lana Wachowski", "Lilly Wachowski"],
+    "actors": ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss"],
+    "coverImage": "https://image.tmdb.org/t/p/original/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+    "price": 5.25
+  },
+  {
+    "name": "Gladiator",
+    "description": "A Roman general seeks revenge after being betrayed and forced into slavery.",
+    "duration": 155,
+    "ratings": 8.5,
+    "totalRatings": 1500000,
+    "releaseYear": 2000,
+    "releaseDate": "2000-05-05T00:00:00Z",
+    "genres": ["Action", "Drama", "Adventure"],
+    "directors": ["Ridley Scott"],
+    "actors": ["Russell Crowe", "Joaquin Phoenix", "Connie Nielsen"],
+    "coverImage": "https://image.tmdb.org/t/p/original/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+    "price": 4.99
+  }
+]
